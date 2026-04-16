@@ -1,0 +1,40 @@
+{% set name = "hapmlst" %}
+{% set version = "1.0.0" %}
+
+package:
+  name: "{{ name|lower }}"
+  version: "{{ version }}"
+
+source:
+  # 本地构建时，指向你的代码根目录 (未来发 Bioconda 时，这里会换成你 GitHub 的 URL)
+  path: .. 
+
+build:
+  number: 0
+  noarch: generic # 因为你全是 Shell 和 Perl 脚本，不需要编译 C++ 代码，所以是 generic
+
+requirements:
+  host:
+    - perl >=5.26.0
+  run:
+    - perl >=5.26.0
+    - bwa >=0.7.17
+    - samtools >=1.10
+    - bedtools >=2.30.0
+    - bcftools >=1.10
+    - seqkit >=2.0.0
+    - mafft >=7.505
+    - snp-sites >=2.5.1
+
+test:
+  commands:
+    # 安装完成后，Conda 会自动运行这个命令测试是否成功
+    - hapMLST --help
+    - hapMLST build -h
+    - hapMLST run -h
+
+about:
+  home: "https://github.com/your_username/hapMLST" # 换成你的 GitHub 链接
+  license: MIT
+  license_file: LICENSE # 记得在根目录建一个 LICENSE 文件
+  summary: "Haplotype-based MLST profiling tool for sequencing data"

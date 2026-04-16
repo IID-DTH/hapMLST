@@ -1,0 +1,16 @@
+species_name=Escherichia coli
+species_dir=Escherichia_coli
+pubmlst_dir=pubmlst/ecoli
+mlst_matrix=ecoli.txt
+gene_count=8
+processed_genes=0
+skipped_genes=0
+final_vcf_count=8
+reference=./hapMLST_DB/Escherichia_coli/ref.fna
+reference_source=ncbi_refseq
+assembly_accession=GCF_000008865.2
+assembly_organism=Escherichia coli O157:H7 str. Sakai
+library_dir=/datapool/home/lijr/.conda/envs/hapMLST_env/lib
+threads=8
+build_date=2026-04-16 05:43:57 UTC
+build_path=./hapMLST_DB/Escherichia_coli
